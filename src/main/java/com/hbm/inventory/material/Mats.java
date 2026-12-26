@@ -112,7 +112,7 @@ public class Mats {
 	public static final NTMMaterial MAT_SOLINIUM	= makeSmeltable(12627,		SA327,		0xA2E6E0, 0x00433D, 0x72B6B0).setAutogen(BILLET, BLOCK).m();
 	public static final NTMMaterial MAT_SCHRABIDATE	= makeSmeltable(12600,		SBD,		0x77C0D7, 0x39005E, 0x6589B4).setAutogen(DUST, DENSEWIRE, CASTPLATE, BLOCK).m();
 	public static final NTMMaterial MAT_SCHRARANIUM	= makeSmeltable(12601,		SRN,		0x2B3227, 0x2B3227, 0x24AFAC).setAutogen(BLOCK).m();
-	public static final NTMMaterial MAT_GHIORSIUM	= makeSmeltable(12836,		GH336,		0xF4EFE1, 0x2A3306, 0xC6C6A1).setAutogen(BILLET, BLOCK).m();
+	public static final NTMMaterial MAT_GHIORSIUM	= makeSmeltable(12836,		GH336,		0xF4EFE1, 0x2A3306, 0xC6C6A1).setAutogen(FRAGMENT, BILLET, BLOCK).m();
 	public static final NTMMaterial MAT_AUSTRALIUM	= makeSmeltable(13800,		AUSTRALIUM,	0xFFFF00, 0x935B00, 0xFFFF00).m();
 	public static final NTMMaterial MAT_TASMANITE	= makeSmeltable(13895,		TASMANITE,	0xFFFF00, 0x935B00, 0xFFFF00).m();
 	public static final NTMMaterial MAT_AYERITE		= makeSmeltable(13851,		AYERITE,	0xFFFF00, 0x935B00, 0xFFFF00).m();
