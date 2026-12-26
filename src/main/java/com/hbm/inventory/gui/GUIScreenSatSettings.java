@@ -8,6 +8,7 @@ import org.lwjgl.opengl.GL11;
 
 import com.hbm.dim.CelestialBody;
 import com.hbm.dim.CelestialRegistry;
+import com.hbm.dim.SkyFrameState;
 import com.hbm.items.ISatChip;
 import com.hbm.items.special.ItemSatellite;
 import com.hbm.items.special.ItemSatellite.EnumSatType;
@@ -359,7 +360,7 @@ public class GUIScreenSatSettings extends GuiScreen {
 	}
 
 	private void drawOrbitPreview(ItemStack held, float partialTicks) {
-		double worldTicks = mc.theWorld != null ? mc.theWorld.getTotalWorldTime() + partialTicks : 0D;
+		double worldTicks = mc.theWorld != null ? SkyFrameState.getTotalWorldTicks(mc.theWorld, partialTicks) : 0D;
 		float centerX = guiLeft + 9 + 116 * 0.5F;
 		float centerY = guiTop + 8 + 116 * 0.5F;
 

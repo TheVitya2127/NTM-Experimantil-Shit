@@ -4,6 +4,7 @@ import java.util.Map;
 
 import org.lwjgl.opengl.GL11;
 
+import com.hbm.dim.SkyFrameState;
 import com.hbm.dim.orbit.OrbitalStationSavedData;
 import com.hbm.items.ISatChip;
 import com.hbm.items.ModItems;
@@ -49,7 +50,7 @@ public class SatelliteSkyRenderer {
 
 		if(visibility <= 0F) return;
 
-		double worldTicks = world.getTotalWorldTime() + partialTicks;
+		double worldTicks = SkyFrameState.getTotalWorldTicks(world, partialTicks);
 
 		GL11.glPushAttrib(GL11.GL_ENABLE_BIT | GL11.GL_COLOR_BUFFER_BIT | GL11.GL_LINE_BIT);
 		{

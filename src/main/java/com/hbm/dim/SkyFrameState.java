@@ -43,6 +43,14 @@ public final class SkyFrameState {
 	// While set, the virtual orbit is frozen at this sky time so a Hubble photo does not move
 	private static FrozenTime virtualOrbitFrozenTime;
 
+	// Sky clock, see getTotalWorldTicks
+	private static final double TICKS_PER_NANO = 20.0D / 1.0E9D;
+	private static final double CLOCK_EASE_NANOS = 1.0E9D;
+	private static final double CLOCK_SNAP_TICKS = 40.0D;
+	private static World clockWorld;
+	private static long clockNanos;
+	private static double clockTicks;
+
 	private final List<OrbitalMechanics.AstroMetric> metrics = new ArrayList<OrbitalMechanics.AstroMetric>();
 	private final TransitFlight.Point transitPoint = new TransitFlight.Point();
 
@@ -130,7 +138,7 @@ public final class SkyFrameState {
 	/** Captures the current sky time, to be replayed later through {@link #setVirtualOrbit(CelestialBody, FrozenTime)}. */
 	public static FrozenTime captureFrozenTime(World world, float partialTicks) {
 		return new FrozenTime(OrbitalMechanics.getCelestialTicks(world, partialTicks),
-			world.getTotalWorldTime() + partialTicks, world.getWorldTime() + partialTicks);
+			getTotalWorldTicks(world, partialTicks), world.getWorldTime() + partialTicks);
 	}
 
 	/** The celestial clock a virtual-orbit photo is frozen at, or NaN while it is not frozen. */
@@ -138,11 +146,32 @@ public final class SkyFrameState {
 		return virtualOrbitFrozenTime != null ? virtualOrbitFrozenTime.celestialTicks : Double.NaN;
 	}
 
-	/** Total world time plus partial ticks, frozen while a virtual-orbit photo is active. */
+	/**
+	 * Total world time plus partial ticks, frozen while a virtual-orbit photo is active.
+	 *
+	 * The client's world clock ticks by itself and the server's time packet resets it every second; under
+	 * 20 TPS that pulls it back a tick or two, which fast satellites show as a jerk. So this clock runs on
+	 * real time and eases toward the world clock, jumping only on a large difference.
+	 */
 	public static double getTotalWorldTicks(World world, float partialTicks) {
 		if(virtualOrbitFrozenTime != null) return virtualOrbitFrozenTime.totalWorldTicks;
 
-		return world.getTotalWorldTime() + partialTicks;
+		double target = world.getTotalWorldTime() + partialTicks;
+		long now = System.nanoTime();
+		long elapsed = now - clockNanos;
+		double predicted = clockTicks + elapsed * TICKS_PER_NANO;
+		double error = target - predicted;
+
+		// A paused game stops the world clock, so the real-time one starts over from it afterwards
+		if(world != clockWorld || Math.abs(error) > CLOCK_SNAP_TICKS || Minecraft.getMinecraft().isGamePaused()) {
+			clockTicks = target;
+		} else {
+			clockTicks = predicted + error * (1.0D - Math.exp(-elapsed / CLOCK_EASE_NANOS));
+		}
+
+		clockWorld = world;
+		clockNanos = now;
+		return clockTicks;
 	}
 
 	/** Day world time plus partial ticks, frozen while a virtual-orbit photo is active. */

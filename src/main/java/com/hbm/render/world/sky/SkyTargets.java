@@ -132,7 +132,7 @@ public final class SkyTargets {
 		float visibility = atmosphere != null ? MathHelper.clamp_float(2.0F - pressure, 0.1F, 1.0F) : 1.0F;
 
 		if(visibility > 0.2F) {
-			double worldTicks = world.getTotalWorldTime() + partialTicks;
+			double worldTicks = SkyFrameState.getTotalWorldTicks(world, partialTicks);
 
 			for(Map.Entry<Integer, SatelliteOrbit> entry : SatelliteSavedData.clientOrbits.entrySet()) {
 				SatelliteOrbit orbit = entry.getValue();
